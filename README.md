@@ -50,7 +50,7 @@ cd /mnt/c/path/to/this/folder
 ls
 ~~~
 
-Use Python 3.9 or newer. The last command should show scripts and rtl. If your extracted folder is in Downloads, an example path is /mnt/c/Users/DELL/Downloads/ECE447. Put double quotes around any path containing spaces.
+Use Python 3.9 or newer. The last command should show scripts and rtl. Put double quotes around any path containing spaces.
 
 **Alternative for an existing native Windows installation.** If Python and Icarus are already on your Windows PATH, open PowerShell in the extracted directory. Verify with Get-Command py,iverilog,vvp. Use py -3 in place of python3 in all simulation commands. No ModelSim project file is needed.
 
