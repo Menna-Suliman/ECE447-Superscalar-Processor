@@ -33,7 +33,6 @@ module scalar(input clk,rst,input [31:0] inst0,inst1,mem_in,
   wire issue1=0,ret0=wv,ret1=0;
   wire [7:0] ip0=dp,ip1=0,rp0=wp,rp1=0;
   wire [31:0] ri0=w,ri1=0,rv0=wres,rv1=0;
-  wire [7:0] ra0=waddr; // scoreboard uses actual store bus separately
   wire [2:0] unit0=(d[31:27]==`LOAD || d[31:27]==`STORE)?3:
                    (d[31:27]==`FADD || d[31:27]==`FMUL)?2:0;
   wire [2:0] unit1=0;
