@@ -9,7 +9,7 @@ for i,s in enumerate(re.findall('<svg.*?</svg>',(root/'results/evidence.html').r
 data={(r['test'],r['policy']):int(r['cycles']) for r in csv.DictReader((root/'results/metrics.csv').open())}
 for n,tests,labels,series,names in [
     (1,['array1','array2','array4'],['Plain','Unroll by 2','Unroll by 4'],list('SABC'),['Scalar','A','B','C']),
-    (2,['dependency','renaming','bubble','d_independent'],['Q1','Q2','Bubble pass','Independent'],['C4','C','C16'],['4 entries','8 entries','16 entries'])]:
+    (2,['dependency','renaming','bubble','d_independent'],['Dependency','Renaming','Bubble pass','Independent'],['C4','C','C16'],['4 entries','8 entries','16 entries'])]:
     fig,ax=plt.subplots(figsize=(8.4,3.0),layout='constrained')
     dx=.8/len(series)
     for j,p in enumerate(series):
