@@ -1,0 +1,5 @@
+JMP done
+ADDI R1 Z 9
+HALT
+done: ADDI R1 Z -7
+HALT

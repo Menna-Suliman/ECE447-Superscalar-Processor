@@ -1,0 +1,21 @@
+// Custom 32-bit ISA. Zero-filled unused fields suppress false reads.
+`define NOP   5'd0
+`define ADD   5'd1
+`define SUB   5'd2
+`define ANDR  5'd3
+`define ORR   5'd4
+`define SHL   5'd5
+`define SHR   5'd6
+`define ADDI  5'd7
+`define MUL   5'd8
+`define FADD  5'd9
+`define FMUL  5'd10
+`define LOAD  5'd11
+`define STORE 5'd12
+`define BEQ   5'd13
+`define BGEZ  5'd14
+`define JMP   5'd15
+`define HALT  5'd16
+`define BLE   5'd17
+`define BLT   5'd18
+`define MULI  5'd19

@@ -1,0 +1,6 @@
+.reg R1 6
+.mem 0 7
+LOAD R2 Z 0
+ADD R3 R2 R1
+ADDI R1 Z 99
+HALT

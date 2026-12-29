@@ -1,0 +1,67 @@
+dependency / in order / original
+RAW I1 -> I3 via R4
+RAW I3 -> I4 via R2
+RAW I2 -> I5 via R5
+RAW I1 -> I6 via R4
+RAW I6 -> I7 via R3
+RAW I2 -> I8 via R5
+RAW I5 -> I8 via R10
+RAW I7 -> I9 via R15
+RAW I9 -> I10 via R16
+RAW I11 -> I12 via R8
+Cycle	Int1	Int2	FP
+1	I1	-	I2
+2	I3	-	-
+3	I4	I6	I5
+4	I7	-	I8
+5	I9	-	-
+6	I10	I11	-
+7	I12	-	-
+
+dependency / out of order / original
+RAW I1 -> I3 via R4
+RAW I3 -> I4 via R2
+RAW I2 -> I5 via R5
+RAW I1 -> I6 via R4
+RAW I6 -> I7 via R3
+RAW I2 -> I8 via R5
+RAW I5 -> I8 via R10
+RAW I7 -> I9 via R15
+RAW I9 -> I10 via R16
+RAW I11 -> I12 via R8
+Cycle	Int1	Int2	FP
+1	I1	I11	I2
+2	I3	I6	I5
+3	I4	I7	I8
+4	I9	I12	-
+5	I10	-	-
+
+renaming / out of order / original
+RAW I1 -> I2 via R5
+RAW I2 -> I3 via R7
+WAW I2 -> I4 via R7
+WAR I3 -> I4 via R7
+RAW I5 -> I6 via R11
+RAW I4 -> I7 via R7
+RAW I6 -> I7 via R12
+WAR I3 -> I8 via R0
+Cycle	Int1	Int2	Int3	Int4
+1	I1	I5	-	-
+2	I2	I6	-	-
+3	I3	-	-	-
+4	I4	I8	-	-
+5	I7	-	-	-
+
+renaming / out of order / renamed
+RAW I1 -> I2 via R5
+RAW I2 -> I3 via R7
+WAW I2 -> I4 via R7
+WAR I3 -> I4 via R7
+RAW I5 -> I6 via R11
+RAW I4 -> I7 via R7
+RAW I6 -> I7 via R12
+WAR I3 -> I8 via R0
+Cycle	Int1	Int2	Int3	Int4
+1	I1	I4	I5	I8
+2	I2	I6	-	-
+3	I3	I7	-	-

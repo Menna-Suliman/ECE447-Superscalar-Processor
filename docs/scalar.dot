@@ -1,0 +1,8 @@
+digraph scalar{
+ graph[rankdir=LR,bgcolor="white",ranksep=0.25,pad=0.1]
+ node[shape=box,style=filled,fillcolor="#e8f3f4",color="#20636a",fontname="DejaVu Sans",fontsize=12]
+ edge[arrowsize=0.65,color="#355266",fontname="DejaVu Sans",fontsize=10]
+ a[label="IF\nFetch"];b[label="ID\nDecode"];c[label="EX\nALU / branch"];d[label="MEM\nData access"];e[label="WB\nRegister write"]
+ a->b->c->d->e
+ d->c[label="bypass",constraint=false];e->c[label="bypass",constraint=false];c->a[label="redirect",constraint=false]
+}

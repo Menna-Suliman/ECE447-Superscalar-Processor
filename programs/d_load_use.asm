@@ -1,0 +1,5 @@
+.mem 1 123
+LOAD R1 Z 1
+ADDI R2 R1 -5
+STORE R2 Z 2
+HALT

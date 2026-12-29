@@ -1,0 +1,5 @@
+ADDI R1 Z -1
+BGEZ R1 skip
+ADDI R2 Z 7
+skip: ADD R3 R1 R2
+HALT

@@ -1,0 +1,20 @@
+S read_verilog -Irtl rtl/units.v rtl/scalar.v; hierarchy -check -top scalar; proc; opt_clean; check -assert; stat
+Found and reported 0 problems.
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+A read_verilog -Irtl rtl/units.v rtl/superscalar.v; chparam -set POLICY 0 superscalar; hierarchy -check -top superscalar; proc; opt_clean; check -assert; stat
+Warning: Replacing memory \dst with list of registers. See rtl/superscalar.v:194, rtl/superscalar.v:169
+Warning: Replacing memory \dst with list of registers. See rtl/superscalar.v:194, rtl/superscalar.v:169
+Warning: Replacing memory \pool with list of registers. See rtl/superscalar.v:168
+Found and reported 0 problems.
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+B read_verilog -Irtl rtl/units.v rtl/superscalar.v; chparam -set POLICY 1 superscalar; hierarchy -check -top superscalar; proc; opt_clean; check -assert; stat
+Warning: Replacing memory \dst with list of registers. See rtl/superscalar.v:194, rtl/superscalar.v:169
+Warning: Replacing memory \dst with list of registers. See rtl/superscalar.v:194, rtl/superscalar.v:169
+Warning: Replacing memory \pool with list of registers. See rtl/superscalar.v:168
+Found and reported 0 problems.
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+C read_verilog -Irtl rtl/units.v rtl/superscalar.v; chparam -set POLICY 2 superscalar; hierarchy -check -top superscalar; proc; opt_clean; check -assert; stat
+Warning: Replacing memory \dst with list of registers. See rtl/superscalar.v:194, rtl/superscalar.v:169
+Warning: Replacing memory \dst with list of registers. See rtl/superscalar.v:194, rtl/superscalar.v:169
+Found and reported 0 problems.
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)

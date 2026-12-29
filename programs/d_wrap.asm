@@ -1,0 +1,7 @@
+ADDI R1 Z 31
+loop: ADDI R2 R2 1
+ADDI R1 R1 -1
+BGEZ R1 loop
+NOP
+ADDI Z Z 9
+HALT

@@ -1,0 +1,20 @@
+# Sheet 4, Q1. R14 and R7 are used as integer and FP bit patterns.
+.reg R4 10
+.reg R7 0x3f800000
+.reg R14 0x40000000
+.reg R11 0x40400000
+.reg R1 7
+.reg R9 4
+ADD R4 R4 R7
+FADD R5 R14 R11
+MULI R2 R4 2
+ADDI R0 R2 -3
+FADD R10 R5 R7
+ADDI R3 R4 -5
+ADD R15 R3 R1
+FMUL R12 R10 R5
+ADD R16 R15 R9
+ADD R6 R16 R9
+ADDI R8 R14 8
+ADDI R20 R8 -1
+HALT

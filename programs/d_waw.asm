@@ -1,0 +1,5 @@
+.mem 0 77
+LOAD R3 Z 0
+ADDI R3 Z 4
+ADD R5 R3 R3
+HALT

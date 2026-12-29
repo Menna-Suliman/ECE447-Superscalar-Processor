@@ -1,0 +1,6 @@
+BEQ Z Z ok
+STORE Z Z 0
+HALT
+ok: ADDI R1 Z 8
+.mem 0 99
+HALT

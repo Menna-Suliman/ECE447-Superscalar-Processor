@@ -1,0 +1,17 @@
+digraph cpu {
+ graph [rankdir=TB,bgcolor="white",nodesep=0.22,ranksep=0.32,pad=0.1]
+ node [shape=box,style=filled,fillcolor="#e8f3f4",color="#20636a",fontname="DejaVu Sans",fontsize=12,margin="0.12,0.08"]
+ edge [color="#355266",arrowsize=0.65,fontname="DejaVu Sans",fontsize=10]
+ {rank=same; rom[label="Instruction memory"]; f[label="PC and fetch ×2"];} {rank=same; d[label="Decode ×2\nRAW / WAR / WAW"]; rat[label="Rename map\nand free tags (C)"]}
+ rom->f->d->rat
+ w[label="Instruction window and reorder buffer\n8 entries, oldest ready first in C",fillcolor="#16364c",fontcolor=white]
+ d->w;rat->w
+ {rank=same; a[label="Integer 0"]; b[label="Integer 1"]; p[label="FP add / multiply"]; l[label="Load / store"]; m[label="Data memory"]}
+ w->a;w->b;w->p;w->l;l->m[dir=back]
+ c[label="Completion arbiter and result forwarding\nTwo ports"]
+ a->c;b->c;p->c;l->c
+ c->w[label="  wakeup",constraint=false]
+ c->r[label=" done"];r[label="In-order commit ×2"]
+ r->m[label=" store",constraint=false];r->regs;regs[label="Architectural registers"]
+ {rank=same;r;regs}
+}
