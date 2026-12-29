@@ -1,4 +1,4 @@
-# Lecture 3&4, slide 21. One inner pass. Word addressing.
+# Bubble-sort compare-and-swap loop. One inner pass. Word addressing.
 .mem 0 5 1 4 2 8 8 -3 10
 .reg R4 7
 L2: ADDI R3 R7 0

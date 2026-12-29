@@ -1,4 +1,4 @@
-# Sheet 4, Q2. The final write to R0 must not affect I3.
+# Renaming test program. The final write to R0 must not affect I3.
 .reg R1 4
 .reg R0 10
 .reg R2 2

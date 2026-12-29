@@ -1,5 +1,5 @@
-"""Ideal full-window schedules for Sheet 4. One-cycle operations.
-Conservative WAR requires a read in an earlier cycle. No HALT in the sheet.
+"""Ideal full-window schedules of the dependency and renaming programs. One-cycle operations.
+Conservative WAR requires a read in an earlier cycle. HALT is excluded.
 """
 from model import assemble,OPS
 from pathlib import Path

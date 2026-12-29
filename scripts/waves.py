@@ -3,7 +3,7 @@ from pathlib import Path
 import csv
 groups=[
 ('S1','Scalar load-use interlock','d_load_use_S','load_use issue0 ip0 wb we waddr wdata ret0 rp0',3),
-('S2','Dual issue on Sheet 4, question 1','dependency_A','issue0 ip0 unit0 issue1 ip1 unit1 ret0 rp0 ret1 rp1',3),
+('S2','Dual issue on the dependency program','dependency_A','issue0 ip0 unit0 issue1 ip1 unit1 ret0 rp0 ret1 rp1',3),
 ('S3','Completion in program order','d_completion_A','finish0 fp0 finish1 fp1 issue0 ip0 ret0 rp0 ret1 rp1',4),
 ('S4','Out-of-order completion','d_completion_B','finish0 fp0 finish1 fp1 issue0 ip0 ret0 rp0 ret1 rp1',4),
 ('S5','Out-of-order issue without renaming','renaming_U','issue0 ip0 tag0 issue1 ip1 tag1 ret0 rp0 ret1 rp1',4),

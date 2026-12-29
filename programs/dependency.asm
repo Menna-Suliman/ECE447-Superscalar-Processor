@@ -1,4 +1,4 @@
-# Sheet 4, Q1. R14 and R7 are used as integer and FP bit patterns.
+# Dependency test program. R14 and R7 are used as integer and FP bit patterns.
 .reg R4 10
 .reg R7 0x3f800000
 .reg R14 0x40000000

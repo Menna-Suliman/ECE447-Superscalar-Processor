@@ -7,7 +7,7 @@ def save(name,lines):
 def bits(x):
     return '0x'+struct.pack('>f',x).hex()
 for u in [1,2,4]:
-    lines=['# Lecture 5, adapted to 64 binary32 words, s = 1.5.',
+    lines=['# x[i] = x[i] + s over 64 binary32 words, s = 1.5.',
            '.mem 0 '+' '.join(bits(i-32) for i in range(64)),
            '.reg F2 '+bits(1.5),'ADDI R1 Z 63']
     for op in ('LOAD','FADD','STORE'):

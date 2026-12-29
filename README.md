@@ -6,7 +6,7 @@ Course project, Advanced Computer Architecture, Nile University, Fall 2026. A fi
 |---|---|
 | rtl | Verilog source |
 | tb | Self-checking testbench |
-| programs | Assembly tests: sheet and lecture programs, directed tests, random tests |
+| programs | Assembly tests: main workloads, directed tests, random tests |
 | scripts | Assembler and reference model, regression, stress and coverage |
 | results | Metrics, cycle traces and waveforms of the last full regression |
 | docs | Presentation and figures |
@@ -92,12 +92,12 @@ Wait for **297 checked simulations**. A full run refreshes results/metrics.csv, 
 | array2 | 388 | 389 | 389 | 324 | 258 |
 | array4 | 324 | 341 | 341 | 292 | 226 |
 
-S is the five-stage scalar pipeline. A issues and completes in order. B issues in order and permits out-of-order completion. C permits out-of-order issue and completion with renaming. U is a separate unrenamed out-of-order comparison for Sheet 4 Q2. C4 and C16 change the default window of eight to four and sixteen entries. C1i uses one integer ALU and C4i uses four. Every superscalar run commits in order.
+S is the five-stage scalar pipeline. A issues and completes in order. B issues in order and permits out-of-order completion. C permits out-of-order issue and completion with renaming. U is a separate unrenamed out-of-order comparison for the renaming program. C4 and C16 change the default window of eight to four and sixteen entries. C1i uses one integer ALU and C4i uses four. Every superscalar run commits in order.
 
-For the ideal one-cycle Sheet 4 exercise, run the following separately. Q1 allows three available units and Q2 allows four. The RTL still issues at most two operations per cycle.
+For the ideal one-cycle schedules, run the following separately. The dependency program has three units available and the renaming program has four. The RTL still issues at most two operations per cycle.
 
 ~~~bash
-python3 scripts/sheet.py
+python3 scripts/ideal.py
 ~~~
 
 ## 6. Capture the report figures
@@ -144,13 +144,13 @@ If GTKWave cannot open a display, use the generated HTML for the samples and ope
 | rtl/scalar.v | Decode interlock, MEM and WB forwarding, taken branch and write-back |
 | rtl/superscalar.v | Allocation, tag mapping, pending register mask, wakeup, select, result bypass and retirement |
 | tb/check.v | Clock, initial images, retirement checks, store checks, counters and trace generation |
-| programs/*.asm | Inputs, code and labels. Use the sheet examples first. |
+| programs/*.asm | Inputs, code and labels. Start with dependency.asm and renaming.asm. |
 | scripts/model.py | Assembler and independent sequential reference semantics |
 | scripts/run.py | Configurations, single-command regression and metrics |
 | scripts/waves.py | Rising-edge VCD sampling and browser evidence |
 | scripts/stress.py | Random programs with loops, aliasing addresses and dense register reuse |
 | scripts/coverage.py | Functional coverage table and pass/fail check |
-| docs/sheet_schedules.txt | Hand-schedule model for Sheet 4, excluding HALT |
+| docs/ideal_schedules.txt | Ideal schedules of both programs, excluding HALT |
 
 For a small experiment, copy programs/renaming.asm to programs/mytest.asm. Change .reg R3 6 to .reg R3 9. Run python3 scripts/run.py --test mytest --wave. R7 should finish at 18, R6 at 37 and R8 should stay 18. Check build/mytest/regs.hex. Lines start at slot 0, so R6 is line 7. The file is the golden expectation. PASS confirms the simulated result matches. Move the temporary program outside programs/ before reproducing the original 297-run count.
 
@@ -166,7 +166,7 @@ The slides with speaker notes are in docs/ECE447_Presentation.pptx. Fill in the 
 |---|---|
 | 0–2 min | State the design goal. Show Figure 1 and Figure 2 and explain both issue slots. |
 | 2–4 min | Distinguish issue from completion and commit. Explain how RAW, WAR and WAW arise. |
-| 4–7 min | Walk through Sheet 4 Q2. Show P33 versus P35. Predict R8 = 18 and R6 = 31. |
+| 4–7 min | Walk through the renaming program. Show P33 versus P35. Predict R8 = 18 and R6 = 31. |
 | 7–10 min | Run python3 scripts/run.py --test renaming --wave live. Open build/demo/renaming_C.vcd. Compare with U using S5 and S6. |
 | 10–12 min | Show the taken-branch trace and the full regression count. Explain the golden model. |
 | 12–14 min | Compare array1 and array4. Explain why lower instruction count can beat higher IPC. |
@@ -178,3 +178,12 @@ The slides with speaker notes are in docs/ECE447_Presentation.pptx. Fill in the 
 - Missing iverilog or vvp means the simulator is absent in this shell. Install it in the same Ubuntu environment where you run Python.
 - If a test fails, check the first failing policy, PC and expected value. A previous metrics file can remain after a failed run. Only use a refreshed report after the final success line.
 - If you ran only one test, inspect build/demo. A full run writes results. Use the full run for S8.
+
+## References
+
+1. J. E. Smith and G. S. Sohi, "The microarchitecture of superscalar processors," Proceedings of the IEEE, vol. 83, no. 12, pp. 1609-1624, 1995. https://doi.org/10.1109/5.476078
+2. IEEE Standard for Floating-Point Arithmetic, IEEE Std 754-2019, 2019. https://doi.org/10.1109/IEEESTD.2019.8766229
+3. K. C. Yeager, "The MIPS R10000 superscalar microprocessor," IEEE Micro, vol. 16, no. 2, pp. 28-40, Apr. 1996. https://www.csa.iisc.ac.in/~arkapravab/courses/paper_reading/p4_mips_r10k.pdf
+4. R. M. Tomasulo, "An efficient algorithm for exploiting multiple arithmetic units," IBM Journal of Research and Development, vol. 11, no. 1, pp. 25-33, 1967. https://doi.org/10.1147/rd.111.0025
+5. J. E. Smith and A. R. Pleszkun, "Implementing precise interrupts in pipelined processors," IEEE Transactions on Computers, vol. 37, no. 5, pp. 562-573, 1988. https://doi.org/10.1109/12.4607
+6. Icarus Verilog documentation. https://steveicarus.github.io/iverilog/usage/index.html
