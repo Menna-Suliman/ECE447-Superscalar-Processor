@@ -22,7 +22,7 @@ python scripts/stress.py 40
 vsim -do scripts/demo.do
 ~~~
 
-The first command is the full regression (257 simulations, about one minute). The second checks functional coverage of those results. The third generates and checks 40 extra random programs (320 simulations, about two minutes). The last opens the renaming program as a live waveform in the ModelSim GUI. For another program or core use, for example, `vsim -do "set test bubble; set core A; do scripts/demo.do"`. Run the full regression once before opening the GUI. Only the six programs in SHOWN inside run.py also save VCD files.
+The first command is the full regression (297 simulations, about one minute). The second checks functional coverage of those results. The third generates and checks 40 extra random programs (320 simulations, about two minutes). The last opens the renaming program as a live waveform in the ModelSim GUI. For another program or core use, for example, `vsim -do "set test bubble; set core A; do scripts/demo.do"`. Run the full regression once before opening the GUI. Only the six programs in SHOWN inside run.py also save VCD files.
 
 run.py uses Icarus Verilog when iverilog is on PATH and ModelSim otherwise. Add `--sim modelsim` or `--sim icarus` to choose. Both gave identical cycle counts.
 
@@ -81,7 +81,7 @@ Open build/demo/evidence.html from Windows File Explorer. Select S5 and S6. For 
 python3 scripts/run.py
 ~~~
 
-Wait for **257 checked simulations**. A full run refreshes results/metrics.csv, results/evidence.html, the cycle traces, expected-state files and selected VCD waveforms. A single-program run writes to build/demo instead and leaves the full results intact. Close Excel before rerunning if it has locked the CSV.
+Wait for **297 checked simulations**. A full run refreshes results/metrics.csv, results/evidence.html, the cycle traces, expected-state files and selected VCD waveforms. A single-program run writes to build/demo instead and leaves the full results intact. Close Excel before rerunning if it has locked the CSV.
 
 | Program | Scalar | A | B | C | Commits |
 |---|---:|---:|---:|---:|---:|
@@ -107,7 +107,7 @@ Open **results/evidence.html** after the full run. It is a local page with no se
 1. Maximize the browser. Zoom so the plot and all signal names fit. Press Windows + Shift + S and draw around the plot. Keep the cycle labels and signal names. Save each PNG using its S number.
 2. In Word, open the report and save a working copy. Select the matching plot. Use **Picture Format > Change Picture > From a File**, or delete the old plot and use Insert > Pictures. Keep the picture inline and preserve its aspect ratio. Do not append a second copy of the same figure.
 3. Keep the caption beneath each plot. If using GTKWave instead of the supplied plots, revise the note at the bottom of section 8 to describe continuous simulator waveforms and remove the blue-band reference.
-4. S8 is already a native table. Keep it editable. For a terminal screenshot, insert the last PASS lines and the final count immediately below Table 16 in section 14. Label it “Regression log for all 257 checked simulations.” A terminal capture is optional if the editable table and CSV are sufficient.
+4. S8 is already a native table. Keep it editable. For a terminal screenshot, insert the last PASS lines and the final count immediately below Table 16 in section 14. Label it “Regression log for all 297 checked simulations.” A terminal capture is optional if the editable table and CSV are sufficient.
 5. If the RTL changes, check the numbers again and update the affected text, figures and presentation. Refresh the document layout before exporting as PDF.
 
 | Capture | Word location | VCD file in results | Signals under check > dut | What must be visible |
@@ -152,7 +152,7 @@ If GTKWave cannot open a display, use the generated HTML for the samples and ope
 | scripts/coverage.py | Functional coverage table and pass/fail check |
 | docs/sheet_schedules.txt | Hand-schedule model for Sheet 4, excluding HALT |
 
-For a small experiment, copy programs/renaming.asm to programs/mytest.asm. Change .reg R3 6 to .reg R3 9. Run python3 scripts/run.py --test mytest --wave. R7 should finish at 18, R6 at 37 and R8 should stay 18. Check build/mytest/regs.hex. Lines start at slot 0, so R6 is line 7. The file is the golden expectation. PASS confirms the simulated result matches. Move the temporary program outside programs/ before reproducing the original 257-run count.
+For a small experiment, copy programs/renaming.asm to programs/mytest.asm. Change .reg R3 6 to .reg R3 9. Run python3 scripts/run.py --test mytest --wave. R7 should finish at 18, R6 at 37 and R8 should stay 18. Check build/mytest/regs.hex. Lines start at slot 0, so R6 is line 7. The file is the golden expectation. PASS confirms the simulated result matches. Move the temporary program outside programs/ before reproducing the original 297-run count.
 
 Trace columns use zero-based PCs. The idle marker is 999. Unit codes 0, 1, 2 and 3 denote the two integer units, FP and LSU. A stall code of 1 means data, 2 means resource, 3 means redirect. The same-cycle issue and retire signals typically refer to different instructions.
 
